@@ -1,0 +1,20 @@
+CRABBY - la página completa
+Versión del 29 de diciembre de 2026
+
+CÓMO SE USA
+- La página es index.html. Todos los demás archivos tienen que quedar en la misma carpeta, con el mismo nombre.
+- Para que tenga voz hay que subir la carpeta entera a un sitio (GitHub Pages, un hosting o tu dominio) y entrar por su
+  dirección. Con doble clic en index.html, desde la computadora, el navegador no deja cargar las voces.
+- La primera vez, cada aparato baja las voces (57 MB). Después quedan guardadas.
+
+QUÉ ANDA FUERA DE CLAUDE
+- Los cangrejos, la voz, la clase, las preguntas de práctica, las cuentas, las gráficas y la pizarra.
+
+QUÉ NO ANDA TODAVÍA FUERA DE CLAUDE
+- Contestar preguntas libres y explicar un PDF o una foto. Eso lo hace Claude y, en un sitio propio, hay que conectarlo
+  por la vía paga para programadores, con un servidor chico en el medio. La clave de esa conexión nunca va adentro de la
+  página: quedaría a la vista de cualquiera.
+
+SI LA PUBLICÁS
+- Dejá creditos.txt y licencia-voz.txt en la carpeta.
+- Avisá en la página que las voces están hechas con inteligencia artificial: lo pide la licencia de la voz.
