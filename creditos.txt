@@ -1,0 +1,8 @@
+Bibliotecas y modelos que usa esta página
+- three.js r159, licencia MIT.
+- MathJax 3.2.2, licencia Apache 2.0 (formulas.js: empaquetado a medida para dibujar fórmulas en la pizarra).
+- PDF.js 4.10.38, licencia Apache 2.0 (pdf.min.js y pdf.worker.min.js: lectura de PDF).
+- Supertonic 2, (c) Supertone Inc., licencia BigScience Open RAIL-M (voz3-1.wasm a voz3-4.wasm: los datos de la voz en vivo de Crabby y de la doctora Nélice). El texto completo y los cambios hechos están en licencia-voz.txt.
+- El motor que corre esa voz (motor-r y motor-s) está hecho a medida para esta página.
+Las frases grabadas de Crabby se generaron con Supertonic 3 y las de la doctora Nélice con Supertonic 2, los dos con licencia Open RAIL-M.
+Las voces de esta página están hechas con inteligencia artificial.
