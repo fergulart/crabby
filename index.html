@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Crabby</title>
-<meta name="claude:search" content="Crabby y su tía, la doctora Nélice: dos cangrejos en 3D hechos enteros con código, en una playa de Uruguay, que enseñan ciencias. Crabby pregunta y a veces se equivoca; ella corrige y explica. Hablan con voz propia, contestan con Claude Opus 5.6 de la escuela al posgrado, y escriben en una pizarra con fórmulas, cuentas, tablas y gráficas. Leen PDF y fotos que se suben con un botón, hacen preguntas, dan una clase actuada y graban videos verticales.">
+<meta name="claude:search" content="Crabby y su tía, la doctora Nélice: dos cangrejos en 3D hechos enteros con código, en una playa de Uruguay, que enseñan ciencias. Crabby pregunta y a veces se equivoca; ella corrige y explica. Hablan con voz propia, contestan de la escuela al posgrado, y escriben en una pizarra con fórmulas, cuentas, tablas y gráficas. Leen PDF y fotos que se suben con un botón, hacen preguntas, dan una clase actuada y graban videos verticales.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600..900&display=swap" media="print" onload="this.media='all'">
 <style>
@@ -14250,7 +14250,7 @@ diffuseColor.rgb=mix(c,pc,pa);`,
       despeja();
       haz('pena', 2.4);
       tia.entra();
-      return frase('n_sinclaude');
+      return decir('Aquí todavía no puedo leer archivos. Sí podemos hacer cuentas, gráficas y preguntas.');
     }
     despeja();
     haz('duda', 2.6);
@@ -14834,14 +14834,14 @@ Si alguien cuenta que la está pasando mal o que piensa en lastimarse, dejan la 
         PIDE = PIDE0;
         entrada.placeholder = PIDE;
         return decir(
-          'Sin permiso para consultar a Claude no puedo responder eso. Sí podemos hacer cuentas, gráficas y preguntas.',
+          'Ahora no tengo conexión para responder eso. Sí podemos hacer cuentas, gráficas y preguntas.',
         );
       }
       return decir(
         k === 'rate_limited'
           ? 'Se alcanzó el límite de consultas por ahora. Prueba de nuevo en un rato.'
           : k === 'session_expired'
-            ? 'Se cerró tu sesión de Claude. Ingresa de nuevo y continuamos.'
+            ? 'Se cerró tu sesión. Ingresa de nuevo y continuamos.'
             : 'Hubo un inconveniente. ¿Puedes repetirlo?',
       );
     }
@@ -14887,7 +14887,7 @@ Si alguien cuenta que la está pasando mal o que piensa en lastimarse, dejan la 
         : []),
     );
     await g.hablo;
-    if (corte === c1) charla.firma(r.modelApplied === 'claude-opus-5-6' ? 'Claude Opus 5.6' : 'Claude');
+    if (corte === c1) charla.firma('Respuesta creada con IA');
   };
 
   /* ==========================================================================
