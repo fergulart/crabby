@@ -195,9 +195,27 @@ const atencion = (mapa, T, signos) => {
   for (let i = 0; i + 3 <= c.length; i++) peor = Math.min(peor, c[i] + c[i + 1] + c[i + 2]);
   return peor > 1e8 ? 1 : ((peor / 12) * n) / T;
 };
-/* con esta nota en la primera pasada vale la pena seguir, y con esta otra al final se da por buena: salieron de comparar
-   casi doscientas tomas con lo que entiende un programa que transcribe */
-const PROMETE = 0.17, BUENA = 0.1;
+/* el repaso del final, con la otra mirada del motor: el promedio de los tres tramos de seis letras menos mirados. Cuando se
+   comió una palabra da bajo casi siempre, y cuando salió bien casi nunca */
+const repaso = (mapa, T, signos, vel) => {
+  const n = signos.length, N = (n + 3) & ~3, c = [], s = [];
+  for (let i = DE; i < n - A; i++) {
+    if (!/[\p{L}\p{M}]/u.test(signos[i])) continue;
+    let q = 0;
+    for (let t = 0; t < T; t++) q += mapa[t * N + i];
+    c.push(q);
+  }
+  for (let i = 0; i + 6 <= c.length; i++) s.push(c[i] + c[i + 1] + c[i + 2] + c[i + 3] + c[i + 4] + c[i + 5]);
+  if (!s.length) return 1;
+  s.sort((a, b) => a - b);
+  const k = Math.min(3, s.length);
+  return ((s.slice(0, k).reduce((a, b) => a + b, 0) / k / 24) * n) / (T * vel);
+};
+/* con esta nota en la primera pasada vale la pena seguir, y con esta otra en el repaso se da por buena: salieron de comparar
+   cientos de tomas con lo que entiende un programa que transcribe */
+const PROMETE = 0.17;
+/* a las frases cortitas se les pide más, porque son las que peor salen */
+const BUENA = letras => 0.39 + 0.07 * Math.max(0, Math.min(1, (60 - letras) / 35));
 
 /* por dónde va la voz: qué letra se dice en cada momento. El camino solo puede ir para adelante */
 const camino = (mapa, T, n, t0, t1) => {
@@ -276,7 +294,7 @@ const arregla = (x, mapa, T, n, texto, tono) => {
     y[total - 1 - i] *= i / F;
   }
   /* el volumen, la boca y la letra */
-  const paso = HZ / 30 / tono, boca = [], va = [];
+  const paso = (HZ * tono) / 30, boca = [], va = [];
   let s = 0, m = 0;
   for (let k = 0; k * paso < total; k++) {
     const a = Math.floor(k * paso), b = Math.min(total, Math.floor((k + 1) * paso));
@@ -301,7 +319,8 @@ const arregla = (x, mapa, T, n, texto, tono) => {
 let corta = 0; // todo pedido con número menor ya no interesa
 const fuera = new Set(); // y estos tampoco
 const respira = () => new Promise(f => setTimeout(f, 0));
-const di = async ({ id, texto, quien, vel = 1, tono = 1, pasos = 5, prueba = 4, repite = true }) => {
+/* repite: cuántas veces más puede intentarlo si se comió algo */
+const di = async ({ id, texto, quien, vel = 1, tono = 1, pasos = 5, prueba = 4, repite = 2 }) => {
   const t0 = performance.now(), sigue = () => id >= corta && !fuera.has(id), s = quien === 'crabby' ? 0 : 1;
   const signos = [], ids = [];
   for (const c of `<es>${texto.normalize('NFKD')}</es>`) {
@@ -346,9 +365,9 @@ const di = async ({ id, texto, quien, vel = 1, tono = 1, pasos = 5, prueba = 4, 
       E.pasada(pz, k, pasos);
       hechas++;
     }
-    const nota = atencion(mapa(1), T, signos);
+    const nota = repaso(mapa(0), T, signos, vel);
     if (!mejor || nota > mejor.nota) mejor = { nota, z: Z().slice(), mapa: mapa(0).slice() };
-    if (nota >= BUENA || !repite || vez) break;
+    if (nota >= BUENA(dicho.length) || vez >= repite) break;
   }
   Z().set(mejor.z);
   await respira();
